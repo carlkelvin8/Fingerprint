@@ -33,8 +33,8 @@ function Sun({ setRef }) {
 function EffectsRig({ scanning, sunRef }) {
   const [glitch, setGlitch] = useState(false);
   const dofTarget = useMemo(() => new THREE.Vector3(0, 0, 0), []);
-  const cycleRef = useRef(-1);
   const glitchUntil = useRef(0);
+  const nextGlitch = useRef(10); // first glitch ~10s in
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
@@ -42,13 +42,10 @@ function EffectsRig({ scanning, sunRef }) {
     // Slow cinematic focus pull between the print and the background.
     dofTarget.z = Math.sin(t * 0.5) * 1.9;
 
-    // Fire a short glitch burst every time the scan sweep completes a pass.
-    if (scanning) {
-      const phase = Math.floor((t * 1.4) / Math.PI);
-      if (phase !== cycleRef.current) {
-        cycleRef.current = phase;
-        glitchUntil.current = t + 0.32;
-      }
+    // Rare, brief glitch accent (only while scanning) so the view stays stable.
+    if (scanning && t > nextGlitch.current) {
+      glitchUntil.current = t + 0.14;
+      nextGlitch.current = t + 12 + Math.random() * 8; // next in 12-20s
     }
     const shouldGlitch = t < glitchUntil.current;
     if (shouldGlitch && !glitch) setGlitch(true);
@@ -88,9 +85,9 @@ function EffectsRig({ scanning, sunRef }) {
         active={glitch}
         mode={GlitchMode.SPORADIC}
         delay={[0, 0]}
-        duration={[0.1, 0.25]}
-        strength={[0.15, 0.4]}
-        ratio={0.85}
+        duration={[0.05, 0.12]}
+        strength={[0.05, 0.15]}
+        ratio={0.6}
       />
     </EffectComposer>
   );

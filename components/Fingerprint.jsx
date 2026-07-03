@@ -232,19 +232,6 @@ export default function Fingerprint({ scanning = true, quality = "high" }) {
   return (
     <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.5}>
       <group ref={group} rotation={[-0.28, 0, 0]} scale={1.05}>
-        {/* Reflective backing disc */}
-        <mesh position={[0, 0, -0.06]}>
-          <cylinderGeometry args={[2.25, 2.25, 0.06, 96]} />
-          <meshStandardMaterial
-            color="#02121a"
-            metalness={0.9}
-            roughness={0.15}
-            envMapIntensity={1.5}
-            transparent
-            opacity={0.72}
-          />
-        </mesh>
-
         {/* Holographic ridges (shared material) */}
         <group>
           {ridges.map((geom, i) => (
