@@ -1,0 +1,22 @@
+{
+  "name": "fingerprint-ar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Markerless augmented reality fingerprint 3D model with camera, built with Next.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.108.3",
+    "@react-three/fiber": "8.16.8",
+    "@react-three/postprocessing": "2.16.3",
+    "next": "14.2.35",
+    "postprocessing": "6.36.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.166.1"
+  }
+}
